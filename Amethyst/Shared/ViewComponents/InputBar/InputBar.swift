@@ -81,7 +81,10 @@ struct InputBar: View {
                 .focused($inputFocused)
                 .padding()
                 .background() {
-                    if #available(macOS 26.0, *) {
+                    if #available(macOS 27.0, *) {
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(textFieldBackgroundFill.opacity(0.3))
+                    } else if #available(macOS 26.0, *) {
                         RoundedRectangle(cornerRadius: 15)
                             .fill(textFieldBackgroundFill.opacity(0.3))
                     } else {

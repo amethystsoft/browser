@@ -77,7 +77,15 @@ extension View {
         .frame(maxHeight: .infinity)
         .frame(maxWidth: isFixed ? 400: 300)
         .padding(5)
-        .glassEffect(in: RoundedRectangle(cornerRadius: AmethystApp.windowRound / 2))
+        .background {
+            RoundedRectangle(cornerRadius: AmethystApp.windowRound / 2)
+            .fill(.thinMaterial)
+            .overlay {
+                RoundedRectangle(cornerRadius: AmethystApp.windowRound / 2)
+                .stroke(.myPurple.opacity(0.2), lineWidth: 1)
+            }
+        }
+        //.glassEffect(.regular, in: RoundedRectangle(cornerRadius: AmethystApp.windowRound / 2))
         .padding(8)
     }
     

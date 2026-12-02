@@ -17,18 +17,16 @@ struct WebView: View {
         ZStack {
             WebViewNS(viewModel: webViewModel)
                 .focused($isFocused)
-                .if(webViewModel.error != nil) { view in
-                    view.allowsHitTesting(false)
-                }
             if let error = webViewModel.error {
                 ErrorView(error: error)
             }
             AnimationLayer()
         }
-        .if(tabID != contentViewModel.currentTab) { view in
+        .disabled(tabID != contentViewModel.currentTab)
+        /*.if(tabID != contentViewModel.currentTab) { view in
             view
                 .hidden()
-        }
+        }*/
         .environmentObject(webViewModel)
         .opacity(tabID == contentViewModel.currentTab ? 1 : 0)
         .allowsHitTesting(tabID == contentViewModel.currentTab)

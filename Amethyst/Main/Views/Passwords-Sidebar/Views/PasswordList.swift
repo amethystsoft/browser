@@ -67,7 +67,7 @@ extension PasswordList: View {
             .padding(10)
             .background() {
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(.thinMaterial)
+                    .fill(.black.opacity(appearance == .dark ? 0.1: 0.05))
                     .background(.mainColorMix.opacity(appearance == .dark ? 0.2: 0.05))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }

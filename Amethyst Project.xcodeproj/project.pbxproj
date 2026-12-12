@@ -16,6 +16,7 @@
 		A64F20402D81F51100F36E0E /* CredentialProvider.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64F20322D81F51100F36E0E /* CredentialProvider.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A64F20462D81F52500F36E0E /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A64F20342D81F51100F36E0E /* AuthenticationServices.framework */; };
 		A671F6F82D808C14008D4E03 /* CodeScanner in Frameworks */ = {isa = PBXBuildFile; productRef = A671F6F72D808C14008D4E03 /* CodeScanner */; };
+		A69E49F130CC3B9B008A39E4 /* VeinCore in Frameworks */ = {isa = PBXBuildFile; productRef = A69E49F030CC3B9B008A39E4 /* VeinCore */; };
 		A6DB6D412D9589D3005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D402D9589D3005CBC00 /* CloudKit.framework */; };
 		A6DB6D432D9589F5005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D422D9589F5005CBC00 /* CloudKit.framework */; };
 		A6DB6D442D958A12005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D422D9589F5005CBC00 /* CloudKit.framework */; };
@@ -160,6 +161,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A61471152D948799001BB587 /* AmethystAuthenticatorCore in Frameworks */,
+				A69E49F130CC3B9B008A39E4 /* VeinCore in Frameworks */,
 				A640BCD32D05E6A1007E62E0 /* MeiliSearch in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -273,6 +275,7 @@
 			packageProductDependencies = (
 				A640BCD22D05E6A1007E62E0 /* MeiliSearch */,
 				A61471142D948799001BB587 /* AmethystAuthenticatorCore */,
+				A69E49F030CC3B9B008A39E4 /* VeinCore */,
 			);
 			productName = Browser;
 			productReference = A64A1EE12CF6936B003B8875 /* Amethyst Browser.app */;
@@ -366,6 +369,7 @@
 				A640BCD12D05E6A1007E62E0 /* XCRemoteSwiftPackageReference "meilisearch-swift" */,
 				A671F6F62D808C14008D4E03 /* XCRemoteSwiftPackageReference "CodeScanner" */,
 				A614710D2D9480E9001BB587 /* XCRemoteSwiftPackageReference "AmethystAuthenticatorCore" */,
+				A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A64A1EE22CF6936B003B8875 /* Products */;
@@ -973,6 +977,16 @@
 				minimumVersion = 2.5.2;
 			};
 		};
+		A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/amethystsoft/vein.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.1;
+			};
+			traits = (
+			);
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1010,6 +1024,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A671F6F62D808C14008D4E03 /* XCRemoteSwiftPackageReference "CodeScanner" */;
 			productName = CodeScanner;
+		};
+		A69E49F030CC3B9B008A39E4 /* VeinCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */;
+			productName = VeinCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

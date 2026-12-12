@@ -165,13 +165,12 @@ class WebViewModel: NSObject, ObservableObject {
                 addToHistory(meili: meili, url: url)
             }
             
-            let day = CDHistoryController.currentHistoryDay
-            let item = HistoryItem()
-            item.time = Date.now.timeIntervalSinceReferenceDate
+            let day = VeinHistoryController.currentHistoryDay
+            let item = HistoryItem(time: Date.now.timeIntervalSinceReferenceDate)
             item.url = url
             item.title = title
-            day.addHistoryItem(item)
-            CDHistoryController.save()
+            day.historyItems.append(item)
+            VeinHistoryController.save()
            
             historyBlocked[url] = Date.now.timeIntervalSinceReferenceDate + 300
         }

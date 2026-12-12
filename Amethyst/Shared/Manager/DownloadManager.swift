@@ -137,10 +137,11 @@ class DownloadManager: NSObject {
                 includingResourceValuesForKeys: [.nameKey, .contentTypeKey, .creationDateKey],
                 relativeTo: nil
             )
-            let downloaded = DownloadedItem()
-            downloaded.createdAt =  Date.now.timeIntervalSinceReferenceDate
-            downloaded.bookmark = bookmark
-            CDDownloadsController.insert(downloaded)
+            let downloaded = DownloadedItem(
+                createdAt: Date.now.timeIntervalSinceReferenceDate,
+                bookmark: bookmark
+            )
+            VeinDownloadsController.insert(downloaded)
         } catch {
             Self.logger.error("failed to create Bookmark with Error: \(error.localizedDescription)")
         }

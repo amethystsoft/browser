@@ -8,28 +8,28 @@
 import Foundation
 import CoreData
 
-extension HistoryDay {
-    @nonobjc public class func createFetchRequest() -> NSFetchRequest<HistoryDay> {
-        return NSFetchRequest<HistoryDay>(entityName: "HistoryDay")
+extension CDHistoryDay {
+    @nonobjc public class func createFetchRequest() -> NSFetchRequest<CDHistoryDay> {
+        return NSFetchRequest<CDHistoryDay>(entityName: "HistoryDay")
     }
     
     @NSManaged public var dayID: UUID?
     @NSManaged public var dayTime: Double
     @NSManaged public var historyItems: NSSet?
     
-    @nonobjc public func addHistoryItem(_ item: HistoryItem) {
+    @nonobjc public func addHistoryItem(_ item: CDHistoryItem) {
         let mutableItems = self.mutableSetValue(forKey: "historyItems")
         mutableItems.add(item)
         try? self.managedObjectContext?.save()
     }
     
-    public var sortedItems: [HistoryItem] {
-        (historyItems?.allObjects as? [HistoryItem])?.sorted(by: {
+    public var sortedItems: [CDHistoryItem] {
+        (historyItems?.allObjects as? [CDHistoryItem])?.sorted(by: {
             $0.time > $1.time
         }) ?? []
     }
 }
 
-extension HistoryDay: Identifiable {
+extension CDHistoryDay: Identifiable {
     public var id: Int { dayID?.hashValue ?? objectID.hashValue }
 }

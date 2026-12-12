@@ -51,7 +51,6 @@ struct AmethystApp: App {
     }
     
     var body: some Scene {
-        
         WindowGroup(id: "mainWindow") {
             ContentView()
                 .frame(minWidth: 600, minHeight: 600)

@@ -39,13 +39,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         guard let appViewModel else { return .terminateNow }
-        CDTabController.clear()
+        TabController.shared.clear()
         
         for contentViewModel in appViewModel.displayedWindows.values {
             insert(valuesOf: contentViewModel, id: contentViewModel.id)
         }
         
-        CDTabController.save()
+        TabController.shared.save()
         return .terminateNow
     }
     
@@ -61,6 +61,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.appViewModel?.createNewWindow.toggle()
             }
         }
+        MigrationToVein.run()
     }
     
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -103,15 +104,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         for i in 0..<values.tabs.count {
             let tab = values.tabs[i]
             
-            let newTab = SavedTab()
-            newTab.tabID = tab.id
-            newTab.sortingID = Int16(i)
-            newTab.url = tab.webViewModel.currentURL
-            newTab.windowID = id
-            
-            CDTabController.insertSavedTab(newTab)
+            let newTab = SavedTab(
+                sortingID: Int16(i),
+                tabID: tab.id,
+                url: tab.webViewModel.currentURL,
+                windowID: id
+            )
+                        
+            TabController.shared.insertSavedTab(newTab)
         }
+        TabController.shared.save()
     }
-    
 }
 

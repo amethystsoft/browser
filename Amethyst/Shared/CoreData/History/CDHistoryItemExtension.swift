@@ -9,18 +9,18 @@
 import Foundation
 import CoreData
 
-extension HistoryItem {
-    @nonobjc public class func createFetchRequest() -> NSFetchRequest<HistoryItem> {
-        return NSFetchRequest<HistoryItem>(entityName: "HistoryItem")
+extension CDHistoryItem {
+    @nonobjc public class func createFetchRequest() -> NSFetchRequest<CDHistoryItem> {
+        return NSFetchRequest<CDHistoryItem>(entityName: "HistoryItem")
     }
     
     @NSManaged public var itemID: UUID?
     @NSManaged public var time: Double
     @NSManaged public var title: String?
     @NSManaged public var url: URL?
-    @NSManaged public weak var day: HistoryDay?
+    @NSManaged public weak var day: CDHistoryDay?
 }
 
-extension HistoryItem: Identifiable {
+extension CDHistoryItem: Identifiable {
     public var id: Int { itemID?.hashValue ?? objectID.hashValue }
 }

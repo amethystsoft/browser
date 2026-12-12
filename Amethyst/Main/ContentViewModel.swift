@@ -99,9 +99,6 @@ struct ContentView {
                 contentViewModel.id = id
             }
         }
-        #if DEBUG
-        CDTabController.shared.printKnownEntities()
-        #endif
         NotificationCenter.default.addObserver(
             forName: NSWindow.didBecomeMainNotification,
             object: nil,
@@ -131,7 +128,7 @@ struct ContentView {
         if contentViewModel.tabs.isEmpty {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                 var tabs = contentViewModel.tabs
-                let savedTabs = CDTabController.fetchAllFor(windowID: contentViewModel.id)
+                let savedTabs = TabController.shared.fetchAll(for: contentViewModel.id)
                 
                 var memoizedIDs = [UUID]()
                 for savedTab in savedTabs {
@@ -146,7 +143,6 @@ struct ContentView {
                 }
                 
                 contentViewModel.tabs = tabs
-                CDTabController.deleteFor(windowID: contentViewModel.id)
                 contentViewModel.isSidebarFixed = true
             }
         }

@@ -8,13 +8,12 @@
 import Foundation
 import CoreData
 
-extension DownloadedItem {
-    @nonobjc public class func createFetchRequest() -> NSFetchRequest<DownloadedItem> {
-        return NSFetchRequest<DownloadedItem>(entityName: "DownloadedItem")
+extension CDDownloadedItem {
+    @nonobjc public class func createFetchRequest() -> NSFetchRequest<CDDownloadedItem> {
+        return NSFetchRequest<CDDownloadedItem>(entityName: "DownloadedItem")
     }
     
     @NSManaged public var bookmark: Data?
     @NSManaged public var createdAt: Double
     @NSManaged public var itemID: UUID?
-    
 }

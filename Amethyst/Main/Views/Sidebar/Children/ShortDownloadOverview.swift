@@ -10,7 +10,7 @@ import SwiftData
 struct ShortDownloadOverview: View {
     @Environment(AppViewModel.self) var appViewModel
     @State var displayedItems: [DownloadItem] = []
-    @ObservedObject var downloadsController = CDDownloadsController.shared
+    @ObservedObject var downloadsController = VeinDownloadsController.shared
     
     var body: some View {
         VStack(alignment: .leading) {

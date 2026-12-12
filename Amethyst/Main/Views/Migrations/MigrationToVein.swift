@@ -28,7 +28,7 @@ struct MigrationToVein {
                 CDDownloadsController.clear()
                 return
             }
-        }
+        } else { return }
 
         for download in downloads {
             let item = DownloadedItem(createdAt: download.createdAt, bookmark: download.bookmark)
@@ -51,7 +51,7 @@ struct MigrationToVein {
                 CDHistoryController.clear()
                 return
             }
-        }
+        } else { return }
         
         for day in historyDays {
             let newDay = HistoryDay(dayTime: day.dayTime)

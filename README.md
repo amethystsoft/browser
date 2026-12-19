@@ -13,20 +13,22 @@ Join the Early Access or Waitlist at [Amethyst's Website](https://amethystbrowse
 * hardware security key support
 * UI customization (planned)
 * commands to reach websites fast
+* bang queries for searching different websites
 * locally resolved, fast, customizable bang queries
 * Quick access "hotbar" for frequently used sites (planned)
-* integrated password manger (planned)
+* integrated password manager
 
 ### Tech-Stack
 * Swift
 * SwiftUI
+* [Amethyst Vein](https://vein.amethystsoft.de)
 * SwiftData
 * WebKit
 * meilisearch
 
 ### Contact
 
-Feel free to contact me about feature requests, bug reports, or anything else at [koring.mia@gmail.com](mailto:koring.mia@gmail.com).  I also welcome you to create an issue describing your problem or idea in detail.
+Feel free to contact me about feature requests, bug reports, or anything else at [mia.koring@amethystsoft.de](mailto:mia.koring@amethystsoft.de).  I also welcome you to create an issue describing your problem or idea in detail.
 
 ### Modifications and Redistribution
 
@@ -40,7 +42,7 @@ If you plan on redistributing Amethyst as a binary, please only do so if you hav
 
 If you want to make money from Amethyst or any fork of it, please pay back our efforts through relevant contribution to the core Amethyst project or help fund it through donations.
  
-In that case please contact me at [koring.mia@gmail.com](mailto:koring.mia@gmail.com).
+In that case please contact me at [mia.koring@amethystsoft.de](mailto:mia.koring@amethystsoft.de).
 
 ### Custom Builds
 

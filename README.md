@@ -3,7 +3,7 @@
 ### About
 I started it, because I was dissatisfied with Arc and wanted something that helped my workflow more and was faster. Amethyst is currently pre-release, so there are many planned features missing and bugs may occur. 
 
-Join the Early Access or Waitlist at [Amethyst's Website](https://amethystbrowser.de)
+Downloat it at [amethystbrowser.de](https://amethystbrowser.de)
 
 ### Key Features
 * (customizable) keyboard shortcut focus for quicker navigation

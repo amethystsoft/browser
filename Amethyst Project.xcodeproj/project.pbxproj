@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A6124C702E2E317C00791893 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6124C6F2E2E317C00791893 /* StoreKit.framework */; };
 		A614710F2D9480E9001BB587 /* AmethystAuthenticatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = A614710E2D9480E9001BB587 /* AmethystAuthenticatorCore */; };
 		A61471112D9480F3001BB587 /* AmethystAuthenticatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = A61471102D9480F3001BB587 /* AmethystAuthenticatorCore */; };
 		A61471132D9480FA001BB587 /* AmethystAuthenticatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = A61471122D9480FA001BB587 /* AmethystAuthenticatorCore */; };
@@ -17,6 +16,7 @@
 		A64F20402D81F51100F36E0E /* CredentialProvider.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64F20322D81F51100F36E0E /* CredentialProvider.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A64F20462D81F52500F36E0E /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A64F20342D81F51100F36E0E /* AuthenticationServices.framework */; };
 		A671F6F82D808C14008D4E03 /* CodeScanner in Frameworks */ = {isa = PBXBuildFile; productRef = A671F6F72D808C14008D4E03 /* CodeScanner */; };
+		A69E49F130CC3B9B008A39E4 /* VeinCore in Frameworks */ = {isa = PBXBuildFile; productRef = A69E49F030CC3B9B008A39E4 /* VeinCore */; };
 		A6DB6D412D9589D3005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D402D9589D3005CBC00 /* CloudKit.framework */; };
 		A6DB6D432D9589F5005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D422D9589F5005CBC00 /* CloudKit.framework */; };
 		A6DB6D442D958A12005CBC00 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DB6D422D9589F5005CBC00 /* CloudKit.framework */; };
@@ -160,8 +160,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A6124C702E2E317C00791893 /* StoreKit.framework in Frameworks */,
 				A61471152D948799001BB587 /* AmethystAuthenticatorCore in Frameworks */,
+				A69E49F130CC3B9B008A39E4 /* VeinCore in Frameworks */,
 				A640BCD32D05E6A1007E62E0 /* MeiliSearch in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -275,6 +275,7 @@
 			packageProductDependencies = (
 				A640BCD22D05E6A1007E62E0 /* MeiliSearch */,
 				A61471142D948799001BB587 /* AmethystAuthenticatorCore */,
+				A69E49F030CC3B9B008A39E4 /* VeinCore */,
 			);
 			productName = Browser;
 			productReference = A64A1EE12CF6936B003B8875 /* Amethyst Browser.app */;
@@ -339,7 +340,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1620;
-				LastUpgradeCheck = 1620;
+				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					A60A40042D7DD48B0014E290 = {
 						CreatedOnToolsVersion = 16.2;
@@ -368,6 +369,7 @@
 				A640BCD12D05E6A1007E62E0 /* XCRemoteSwiftPackageReference "meilisearch-swift" */,
 				A671F6F62D808C14008D4E03 /* XCRemoteSwiftPackageReference "CodeScanner" */,
 				A614710D2D9480E9001BB587 /* XCRemoteSwiftPackageReference "AmethystAuthenticatorCore" */,
+				A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A64A1EE22CF6936B003B8875 /* Products */;
@@ -463,7 +465,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1.1;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst Authenticator Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				DISPLAY_NAME = "DevAmethyst Authenticator";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -496,7 +497,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1.1;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst Authenticator Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				DISPLAY_NAME = "Amethyst Authenticator";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -556,6 +556,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 68YWPYV749;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -579,6 +580,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -620,6 +622,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 68YWPYV749;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -636,6 +639,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -649,10 +653,9 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Amethyst Browser.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 83;
+				CURRENT_PROJECT_VERSION = 96;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -684,7 +687,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = de.touchthegrass.Amethyst;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
@@ -693,7 +696,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -706,10 +709,9 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Amethyst BrowserRelease.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 83;
+				CURRENT_PROJECT_VERSION = 96;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -741,7 +743,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = de.touchthegrass.Amethyst;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
@@ -750,7 +752,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -760,7 +762,6 @@
 				CODE_SIGN_ENTITLEMENTS = CredentialProvider/CredentialProviderDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CredentialProvider/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CredentialProvider;
@@ -792,7 +793,6 @@
 				CODE_SIGN_ENTITLEMENTS = CredentialProvider/CredentialProvider.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CredentialProvider/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CredentialProvider;
@@ -827,7 +827,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst Authenticator/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				DISPLAY_NAME = "Amethyst Authenticator Dev";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -870,7 +869,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Amethyst Authenticator/Preview Content\"";
-				DEVELOPMENT_TEAM = 68YWPYV749;
 				DISPLAY_NAME = "Amethyst Authenticator";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -979,6 +977,16 @@
 				minimumVersion = 2.5.2;
 			};
 		};
+		A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/amethystsoft/vein.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.1;
+			};
+			traits = (
+			);
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1016,6 +1024,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A671F6F62D808C14008D4E03 /* XCRemoteSwiftPackageReference "CodeScanner" */;
 			productName = CodeScanner;
+		};
+		A69E49F030CC3B9B008A39E4 /* VeinCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A69E49EF30CC3B9B008A39E4 /* XCRemoteSwiftPackageReference "vein" */;
+			productName = VeinCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -48,8 +48,8 @@ struct InputBar: View {
     private func updateSuggestionDebounce() {
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in
-            if text.count >= 2 {
-                Task {
+            Task { @MainActor in
+                if text.count >= 2 {
                     await timerSuggestionFetch()
                 }
             }
@@ -81,7 +81,10 @@ struct InputBar: View {
                 .focused($inputFocused)
                 .padding()
                 .background() {
-                    if #available(macOS 26.0, *) {
+                    if #available(macOS 27.0, *) {
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(textFieldBackgroundFill.opacity(0.3))
+                    } else if #available(macOS 26.0, *) {
                         RoundedRectangle(cornerRadius: 15)
                             .fill(textFieldBackgroundFill.opacity(0.3))
                     } else {

@@ -9,7 +9,7 @@ import SwiftUI
 import WebKit
 import OSLog
 
-
+@MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
     var appViewModel: AppViewModel?
     private static var logger = Logger(subsystem: AmethystApp.subSystem, category: "AppDelegate")
@@ -25,25 +25,34 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        let alert = NSAlert()
+        alert.messageText = "Are you sure you want to quit?"
+        let cancel = alert.addButton(withTitle: "Cancel")
+        cancel.keyEquivalent = "\u{1b}"
+        let button = alert.addButton(withTitle: "Quit")
+        button.isBordered = true
+        button.bezelColor = .controlAccentColor
+        button.keyEquivalent = "\r"
+        let result = alert.runModal()
+        if result == .alertFirstButtonReturn {
+            return .terminateCancel
+        }
+        
         guard let appViewModel else { return .terminateNow }
-        CDTabController.clear()
+        TabController.shared.clear()
         
         for contentViewModel in appViewModel.displayedWindows.values {
             insert(valuesOf: contentViewModel, id: contentViewModel.id)
         }
         
-        Self.logger.info("about to save tab changes")
-        Self.logger.info("Container has changes: \(CDTabController.shared.container.viewContext.hasChanges)")
-        CDTabController.save()
-        Self.logger.info("tabs saved")
-        Self.logger.info("Container has changes after saving: \(CDTabController.shared.container.viewContext.hasChanges)")
+        TabController.shared.save()
         return .terminateNow
     }
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         BangManager.shared.fetch()
         CommandsManager.shared.fetch()
-        DispatchQueue.main.async {
+        Task { @MainActor in
             let hasVisibleContentWindows = NSApp.windows.contains { window in
                 window.isVisible && window.canBecomeMain
             }
@@ -52,6 +61,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.appViewModel?.createNewWindow.toggle()
             }
         }
+        MigrationToVein.run()
     }
     
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -94,15 +104,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         for i in 0..<values.tabs.count {
             let tab = values.tabs[i]
             
-            let newTab = SavedTab()
-            newTab.tabID = tab.id
-            newTab.sortingID = Int16(i)
-            newTab.url = tab.webViewModel.currentURL
-            newTab.windowID = id
-            
-            CDTabController.insertSavedTab(newTab)
+            let newTab = SavedTab(
+                sortingID: Int16(i),
+                tabID: tab.id,
+                url: tab.webViewModel.currentURL,
+                windowID: id
+            )
+                        
+            TabController.shared.insertSavedTab(newTab)
         }
+        TabController.shared.save()
     }
-    
 }
 

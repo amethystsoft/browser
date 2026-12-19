@@ -10,7 +10,7 @@ import SwiftData
 struct ShortDownloadOverview: View {
     @Environment(AppViewModel.self) var appViewModel
     @State var displayedItems: [DownloadItem] = []
-    @ObservedObject var downloadsController = CDDownloadsController.shared
+    @ObservedObject var downloadsController = VeinDownloadsController.shared
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -28,6 +28,7 @@ struct ShortDownloadOverview: View {
     }
     
     func updateDisplayedItems() {
+        downloadsController.latestFour = downloadsController.fetchLatestFour()
         let active = appViewModel.downloadManager?.activeDownloads.prefix(4).map { item in
             DownloadItem(name: item.value.targetURL.lastPathComponent, dateCreated: Date.now.timeIntervalSinceReferenceDate, url: nil, icon: Image(nsImage: NSWorkspace.shared.icon(for: .init(item.value.targetURL.pathExtension) ?? .data)), info: item.value)
         }

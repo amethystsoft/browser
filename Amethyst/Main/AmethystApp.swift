@@ -19,7 +19,7 @@ struct AmethystApp: App {
     @State var appViewModel: AppViewModel
     
     var container: ModelContainer
-    static var subSystem = "de.touchthegrass.Amethyst"
+    static nonisolated let subSystem = "de.touchthegrass.Amethyst"
     static var logger = Logger(subsystem: Self.subSystem, category: "App")
     
     static var windowRound: CGFloat = { if #available(macOS 26.0, *) { 16 } else { 10 } }()
@@ -51,7 +51,6 @@ struct AmethystApp: App {
     }
     
     var body: some Scene {
-        
         WindowGroup(id: "mainWindow") {
             ContentView()
                 .frame(minWidth: 600, minHeight: 600)
@@ -126,14 +125,45 @@ struct AmethystApp: App {
                 appViewModel: appViewModel,
                 openWindow: openWindow
             )
+            CommandGroup(replacing: .saveItem) {
+                Button("Close") {
+                    interceptClose()
+                }
+                .keyboardShortcut("w", modifiers: .command)
+            }
         }
         
         Settings {
             SettingsView()
                 .frame(width: 900, height: 500)
                 .environment(appViewModel)
-                //.environment(accProvider)
         }
     }
+    
+    func interceptClose() {
+        guard
+            let contentViewModel = contentViewModelForActiveWindow(appViewModel: appViewModel),
+            !contentViewModel.tabs.isEmpty
+        else {
+            NSApp.keyWindow?.close()
+            return
+        }
+        let alert = NSAlert()
+        alert.messageText = "Close this window?"
+        let cancel = alert.addButton(withTitle: "Cancel")
+        cancel.keyEquivalent = "\u{1b}"
+        let button = alert.addButton(withTitle: "Close")
+        button.isBordered = true
+        button.bezelColor = .controlAccentColor
+        button.keyEquivalent = "\r"
+        
+        let result = alert.runModal()
+        if result == .alertSecondButtonReturn {
+            NSApp.keyWindow?.close()
+        }
+    }
+    
+    func contentViewModelForActiveWindow(appViewModel: AppViewModel) -> ContentViewModel? {
+        return appViewModel.displayedWindows[appViewModel.currentlyActiveWindowId]
+    }
 }
-

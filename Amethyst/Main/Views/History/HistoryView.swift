@@ -5,7 +5,7 @@
 //  Created by Mia Koring on 04.12.24.
 //
 
-import CoreData
+import VeinCore
 import SwiftUI
 
 struct HistoryView: View {
@@ -30,8 +30,8 @@ struct HistoryView: View {
             }
         }
         .onAppear {
-            days = CDHistoryController.fetchAll(sortDescriptors: [
-                NSSortDescriptor(keyPath: \HistoryDay.dayTime, ascending: false)
+            days = VeinHistoryController.fetchAll(sortDescriptors: [
+                SortRule(\.dayTime, order: .descending)
             ])
         }
     }

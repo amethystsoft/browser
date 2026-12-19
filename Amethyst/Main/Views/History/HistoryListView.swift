@@ -6,14 +6,14 @@
 //
 
 import SwiftUI
-
+import ULID
 
 struct HistoryListView: View {
     @Environment(ContentViewModel.self) private var contentViewModel
     @Environment(AppViewModel.self) var appViewModel
     let items: [HistoryItem]
     let proxy: ScrollViewProxy
-    @FocusState var focusedItem: Int?
+    @FocusState var focusedItem: ULID?
     @State var shiftPressed: Bool = false
     
     var body: some View {
@@ -44,7 +44,7 @@ struct HistoryListView: View {
     
     struct HistoryRow: View {
         let item: HistoryItem
-        var focusedItem: FocusState<Int?>.Binding
+        var focusedItem: FocusState<ULID?>.Binding
         @Environment(AppViewModel.self) var appViewModel
         @Environment(ContentViewModel.self) var contentViewModel
         @Environment(\.dismiss) var dismiss
@@ -84,9 +84,10 @@ struct HistoryListView: View {
         
         func openItem(_ item: HistoryItem) {
             guard let url = item.url else { return }
-            let vm = WebViewModel(contentViewModel: contentViewModel, appViewModel: appViewModel)
+            let id = UUID()
+            let vm = WebViewModel(contentViewModel: contentViewModel, appViewModel: appViewModel, id: id)
             vm.load(urlString: url.absoluteString)
-            let tab = ATab(webViewModel: vm)
+            let tab = ATab(id: id, webViewModel: vm)
             contentViewModel.tabs.append(tab)
             if !shiftPressed {
                 contentViewModel.currentTab = tab.id

@@ -16,6 +16,7 @@ extension WebViewModel: WKDownloadDelegate {
         print("Download started from navigationAction: \(download.originalRequest?.url?.lastPathComponent ?? "unknown")")
         download.delegate = self // Set the delegate for this specific download's progress
         appViewModel.downloadManager?.startTracking(download: download, withName: navigationAction.request.url?.lastPathComponent)
+        animateDownloadStart()
     }
     
     func webView(
@@ -26,6 +27,20 @@ extension WebViewModel: WKDownloadDelegate {
         print("Download started from navigationResponse: \(download.originalRequest?.url?.lastPathComponent ?? "unknown")")
         download.delegate = self
         appViewModel.downloadManager?.startTracking(download: download, withName: navigationResponse.response.suggestedFilename)
+        
+        animateDownloadStart()
+    }
+    
+    private func animateDownloadStart() {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.downloadCreatedTimer?.invalidate()
+            self.downloadCreatedTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { [weak self] _ in
+                Task { @MainActor in
+                    self?.downloadCreatedTimer = nil
+                }
+            }
+        }
     }
     
     func download(
@@ -39,19 +54,6 @@ extension WebViewModel: WKDownloadDelegate {
         }
         print("no destination found")
         return nil
-    }
-    
-    func download(_ download: WKDownload, didUpdateProgress progress: Double) {
-        print("updated progress")
-        let totalBytes = download.progress.totalUnitCount
-        let downloadedBytes = download.progress.completedUnitCount
-        
-        appViewModel.downloadManager?.updateProgress(
-            for: download,
-            progress: progress,
-            downloadedBytes: downloadedBytes,
-            totalBytes: totalBytes
-        )
     }
     
     func download(_ download: WKDownload, didFinishDownloadingTo location: URL) {
